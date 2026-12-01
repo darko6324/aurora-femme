@@ -666,3 +666,4 @@ html.navidad .cabecera { background: rgba(253, 247, 245, .86); }
   filter: drop-shadow(0 8px 12px rgba(80, 20, 30, .25));
 }
 @media (max-width: 860px) { .gorro { width: 44%; top: -8%; right: -2%; } }
+#tablaTallas td:nth-child(n+3), .tabla-nota td { white-space: nowrap; }

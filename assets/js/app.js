@@ -430,38 +430,42 @@
     if (g) g.innerHTML = DIARIO.map(tarjetaDiario).join("");
   }
   /* ---------------- Calculadora de tallas ---------------- */
-  // Guía oficial de Aurora Femme (cm). Busto: rango; cadera: máximo.
+  // Guía de tallas de bralette y conjuntos (base = contorno bajo el busto; busto = contorno por la parte más llena)
   const TALLAS = [
-    { t: "XS", busto: [55, 59], caderaMax: 73 },
-    { t: "S",  busto: [60, 62], caderaMax: 73 },
-    { t: "M",  busto: [63, 65], caderaMax: 73 },
-    { t: "L",  busto: [66, 68], caderaMax: 83 },
+    { t: "XS", bra: "30A, 30B, 32A",      base: [63, 67], busto: [75, 83] },
+    { t: "S",  bra: "32B, 32C, 34A",      base: [68, 72], busto: [82, 91] },
+    { t: "M",  bra: "34B, 34C, 36A, 36B", base: [73, 77], busto: [87, 98] },
+    { t: "L",  bra: "36C, 36D, 38A, 38B", base: [78, 82], busto: [95, 104] },
   ];
   function initCalculadora() {
     const form = $("#calculadora");
     if (!form) return;
     const salida = $("#calcResultado");
     const filas = $$("#tablaTallas tbody tr");
-    const fuera = () => `Tus medidas pasan nuestra guía. <a class="enlace" href="https://wa.me/${TIENDA.whatsapp}" target="_blank" rel="noopener">Escríbenos</a> y te asesoramos.`;
+    const fuera = () => `Tus medidas están por fuera de nuestra guía. <a class="enlace" href="https://wa.me/${TIENDA.whatsapp}" target="_blank" rel="noopener">Escríbenos</a> y te asesoramos.`;
     const calcular = () => {
+      const base = parseFloat(form.elements.base.value);
       const busto = parseFloat(form.elements.busto.value);
-      const cadera = parseFloat(form.elements.cadera.value);
       filas.forEach((f) => f.classList.remove("marcada"));
-      if (isNaN(busto) && isNaN(cadera)) { salida.innerHTML = ""; return; }
+      if (isNaN(base) && isNaN(busto)) { salida.innerHTML = ""; return; }
       let idx = 0;
-      if (!isNaN(busto)) {
-        // Cada talla cubre hasta justo antes de donde empieza la siguiente (59,5 es XS; 62,5 es S)
-        let i = TALLAS.findIndex((t, k) => busto < (TALLAS[k + 1] ? TALLAS[k + 1].busto[0] : t.busto[1] + 1));
+      // La base manda: cada talla cubre hasta justo antes de donde empieza la siguiente (67,5 es XS)
+      if (!isNaN(base)) {
+        if (base < TALLAS[0].base[0] - 3) { salida.innerHTML = fuera(); return; }
+        const i = TALLAS.findIndex((t, k) => base < (TALLAS[k + 1] ? TALLAS[k + 1].base[0] : t.base[1] + 1));
         if (i === -1) { salida.innerHTML = fuera(); return; }
         idx = Math.max(idx, i);
       }
-      if (!isNaN(cadera)) {
-        const i = TALLAS.findIndex((t) => cadera <= t.caderaMax);
+      // Si el busto no cabe en esa talla, se sube a la que sí lo cubre
+      if (!isNaN(busto)) {
+        if (busto < TALLAS[0].busto[0] - 3) { salida.innerHTML = fuera(); return; }
+        const i = TALLAS.findIndex((t) => busto <= t.busto[1]);
         if (i === -1) { salida.innerHTML = fuera(); return; }
         idx = Math.max(idx, i);
       }
       filas[idx]?.classList.add("marcada");
-      salida.innerHTML = `<b>${TALLAS[idx].t}</b> es tu talla. Los hilos y panties son talla única y te quedan de XS a L.`;
+      const t = TALLAS[idx];
+      salida.innerHTML = `<b>${t.t}</b> es tu talla (equivale a brasier ${t.bra}). Las tangas y los panties son talla única y te quedan de XS a L.`;
     };
     form.addEventListener("input", calcular);
     form.addEventListener("submit", (e) => e.preventDefault());

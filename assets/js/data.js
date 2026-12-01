@@ -201,7 +201,18 @@ const DIARIO = [
       <h3>¿Y si estoy entre dos tallas?</h3>
       <p>Para brasier, elige la banda que quede firme y ajusta la copa. Para nuestros conjuntos en XS, S, M y L, elige la más grande: vas a estar más cómoda.</p>
       <h2>Tu talla en Aurora Femme</h2>
-      <p>Nuestros <a class="enlace" href="/conjuntos-de-lenceria/">conjuntos de lencería</a> van de XS a L: con tu medida de busto y de cadera usa la <a class="enlace" href="/index.html#tallas">calculadora de tallas</a>. Las <a class="enlace" href="/tangas-de-encaje/">tangas de encaje</a> y los <a class="enlace" href="/panties-invisibles/">panties invisibles</a> son talla única y se adaptan de XS a L. Si tienes dudas, escríbenos por WhatsApp con tus medidas y te decimos cuál te queda.</p>`,
+      <p>Nuestros <a class="enlace" href="/conjuntos-de-lenceria/">conjuntos de lencería</a> y bralettes van de XS a L. Así se equivalen con la talla de brasier:</p>
+      <table class="tabla-nota">
+        <caption>Tallas Aurora Femme · medidas en cm</caption>
+        <thead><tr><th>Talla</th><th>Brasier (CO)</th><th>Base</th><th>Busto</th></tr></thead>
+        <tbody>
+          <tr><td>XS</td><td>30A, 30B, 32A</td><td>63 – 67</td><td>75 – 83</td></tr>
+          <tr><td>S</td><td>32B, 32C, 34A</td><td>68 – 72</td><td>82 – 91</td></tr>
+          <tr><td>M</td><td>34B, 34C, 36A, 36B</td><td>73 – 77</td><td>87 – 98</td></tr>
+          <tr><td>L</td><td>36C, 36D, 38A, 38B</td><td>78 – 82</td><td>95 – 104</td></tr>
+        </tbody>
+      </table>
+      <p>También puedes poner tus dos medidas en la <a class="enlace" href="/index.html#tallas">calculadora de tallas</a>. Las <a class="enlace" href="/tangas-de-encaje/">tangas de encaje</a> y los <a class="enlace" href="/panties-invisibles/">panties invisibles</a> son talla única y se adaptan de XS a L. Si tienes dudas, escríbenos por WhatsApp con tus medidas y te decimos cuál te queda.</p>`,
   },
   {
     slug: "tangas-de-algodon-o-de-encaje",
@@ -244,16 +255,16 @@ const DIARIO = [
   {
     slug: "como-tomar-tus-medidas",
     titulo: "Cómo tomar tus medidas en dos minutos",
-    resumen: "Solo necesitas una cinta métrica y dos medidas: busto y cadera. Así encuentras tu talla sin adivinar.",
+    resumen: "Solo necesitas una cinta métrica y dos medidas: bajo el busto y busto. Así encuentras tu talla sin adivinar.",
     fecha: "2026-09-20",
     lectura: "2 min",
     imagen: "hg002",
     cuerpo: `
       <p>Medirte en casa es más fácil de lo que parece. Hazlo con ropa interior delgada o sin ropa, de pie y relajada.</p>
-      <h2>Contorno de busto</h2>
+      <h2>Contorno bajo el busto (base)</h2>
+      <p>Pasa la cinta justo debajo del busto, donde va la banda del brasier. Firme y paralela al piso.</p>
+      <h2>Contorno de busto (copa)</h2>
       <p>Pasa la cinta por la parte más llena del pecho, paralela al piso. Que quede pegada, sin apretar.</p>
-      <h2>Contorno de cadera</h2>
-      <p>Junta los pies y pasa la cinta por la parte más ancha de la cadera y los glúteos.</p>
       <p>Con esas dos medidas, usa la <a class="enlace" href="index.html#tallas">calculadora de tallas</a>. Si quedas entre dos tallas, elige la más grande. Y si tienes dudas, escríbenos por WhatsApp: te asesoramos con gusto.</p>`,
   },
   {
