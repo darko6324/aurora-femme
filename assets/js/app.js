@@ -70,6 +70,67 @@
     }
   }
 
+  /* ---------------- Navidad: copos que caen por toda la página (1 dic – 6 ene) ---------------- */
+  function iniciarNavidad() {
+    const hoy = new Date(), mes = hoy.getMonth(), dia = hoy.getDate();
+    if (!(mes === 11 || (mes === 0 && dia <= 6))) return;
+    document.documentElement.classList.add("navidad");
+    // Gorrito navideño sobre la foto principal del inicio
+    const foto = document.getElementById("heroFoto");
+    if (foto && !document.querySelector(".gorro")) {
+      const g = document.createElement("img");
+      g.className = "gorro"; g.src = "/assets/img/gorro-navidad.svg"; g.alt = ""; g.setAttribute("aria-hidden", "true");
+      foto.insertAdjacentElement("afterend", g);
+    }
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    const lienzo = document.createElement("canvas");
+    lienzo.className = "nieve"; lienzo.setAttribute("aria-hidden", "true");
+    document.body.appendChild(lienzo);
+    const ctx = lienzo.getContext("2d");
+    let w = 0, h = 0, dpr = Math.min(window.devicePixelRatio || 1, 2);
+    const medir = () => { w = innerWidth; h = innerHeight; lienzo.width = w * dpr; lienzo.height = h * dpr; ctx.setTransform(dpr, 0, 0, dpr, 0, 0); };
+    medir(); addEventListener("resize", medir);
+    const cuantos = innerWidth < 640 ? 28 : 55;
+    const nuevo = (arriba) => ({
+      x: Math.random() * w, y: arriba ? -20 : Math.random() * h,
+      r: 4 + Math.random() * 8, v: .35 + Math.random() * .9, osc: Math.random() * 6.28, giro: Math.random() * 6.28,
+      vg: (Math.random() - .5) * .01, a: .55 + Math.random() * .4, estrella: Math.random() < .55,
+    });
+    const copos = Array.from({ length: cuantos }, () => nuevo(false));
+    const dibujar = (c) => {
+      ctx.save(); ctx.translate(c.x, c.y); ctx.rotate(c.giro); ctx.globalAlpha = c.a;
+      ctx.shadowColor = "rgba(196, 120, 140, .45)"; ctx.shadowBlur = 3;
+      if (c.estrella) {
+        ctx.strokeStyle = "#fff"; ctx.lineWidth = Math.max(1, c.r / 5); ctx.lineCap = "round";
+        for (let i = 0; i < 6; i++) {
+          ctx.rotate(Math.PI / 3);
+          ctx.beginPath(); ctx.moveTo(0, 0); ctx.lineTo(0, -c.r);
+          ctx.moveTo(0, -c.r * .55); ctx.lineTo(c.r * .28, -c.r * .8);
+          ctx.moveTo(0, -c.r * .55); ctx.lineTo(-c.r * .28, -c.r * .8);
+          ctx.stroke();
+        }
+      } else {
+        ctx.fillStyle = "#fff"; ctx.beginPath(); ctx.arc(0, 0, c.r * .35, 0, 6.28); ctx.fill();
+      }
+      ctx.restore();
+    };
+    let ultimo = performance.now();
+    const paso = (t) => {
+      const dt = Math.min(3, (t - ultimo) / 16.7); ultimo = t;
+      ctx.clearRect(0, 0, w, h);
+      for (let i = 0; i < copos.length; i++) {
+        const c = copos[i];
+        c.osc += .012 * dt; c.giro += c.vg * dt;
+        c.y += c.v * dt; c.x += Math.sin(c.osc) * .45 * dt;
+        if (c.y > h + 20 || c.x < -30 || c.x > w + 30) copos[i] = nuevo(true);
+        dibujar(c);
+      }
+      if (!document.hidden) requestAnimationFrame(paso);
+    };
+    requestAnimationFrame(paso);
+    document.addEventListener("visibilitychange", () => { if (!document.hidden) { ultimo = performance.now(); requestAnimationFrame(paso); } });
+  }
+
   function montarCabecera() {
     const destino = $("#cabecera");
     if (!destino) return;
@@ -271,7 +332,7 @@
         mostrar(deTanga(hilos[+b.dataset.i]));
       });
       foto.addEventListener("mouseenter", () => { pausaHasta = Date.now() + 8000; });
-      mostrar(items[0]);
+      if (items[0]) mostrar(items[0]);
       if (items.length > 1 && !quieto) setInterval(siguiente, 5000);
     }
 
@@ -410,6 +471,7 @@
   montarCabecera();
   montarPie();
   iniciarPromo();
+  iniciarNavidad();
   if (pagina === "inicio") initInicio();
   if (pagina === "diario") initDiario();
 })();

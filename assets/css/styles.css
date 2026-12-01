@@ -646,3 +646,23 @@ details.acordeon > div { padding-bottom: 20px; color: var(--gris-seda); font-siz
 .tabla-nota th, .tabla-nota td { text-align: left; padding: 8px 12px; border-bottom: 1px solid var(--linea, rgba(0,0,0,.12)); }
 .tabla-nota th { font-weight: 500; }
 .tabla-nota tbody tr:nth-child(odd) { background: rgba(232,196,189,.18); }
+
+/* ---------- Navidad (1 dic – 6 ene): fondo rosa con copos y nieve que cae ---------- */
+html.navidad body {
+  background-color: #F6E4E6;
+  background-image: linear-gradient(rgba(253,247,245,.58), rgba(253,247,245,.58)), url("../img/navidad-fondo.webp");
+  background-size: auto, 620px auto;
+  background-repeat: repeat;
+  background-attachment: fixed;
+}
+@media (max-width: 640px) {
+  html.navidad body { background-image: linear-gradient(rgba(253,247,245,.55), rgba(253,247,245,.55)), url("../img/navidad-fondo-movil.webp"); background-size: auto, 360px auto; background-attachment: scroll; }
+}
+html.navidad .cabecera { background: rgba(253, 247, 245, .86); }
+.nieve { position: fixed; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 35; }
+.gorro {
+  position: absolute; z-index: 3; pointer-events: none; width: 46%; max-width: 280px;
+  top: -9%; right: -4%; transform: rotate(24deg); transform-origin: 30% 80%;
+  filter: drop-shadow(0 8px 12px rgba(80, 20, 30, .25));
+}
+@media (max-width: 860px) { .gorro { width: 44%; top: -8%; right: -2%; } }
