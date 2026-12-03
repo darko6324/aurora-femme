@@ -22,8 +22,8 @@
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@1,300;1,400&family=Jost:wght@300;400;500&family=Prata&display=swap" rel="stylesheet">
   <!-- Foto principal del inicio (HG008 Uva, la primera del cajón de colores): se pide antes para que cargue rápido -->
   <link rel="preload" as="image" href="/assets/img/catalogo/tanga-de-encaje-de-pestana-palo-de-rosa-con-argollas-doradas.webp" imagesrcset="/assets/img/catalogo/tanga-de-encaje-de-pestana-palo-de-rosa-con-argollas-doradas-480.webp 480w, /assets/img/catalogo/tanga-de-encaje-de-pestana-palo-de-rosa-con-argollas-doradas.webp 1000w" imagesizes="(max-width: 860px) 100vw, 45vw" fetchpriority="high">
-  <link rel="stylesheet" href="assets/css/styles.css?v=25">
-  <script src="assets/js/medicion.js?v=25" defer></script>
+  <link rel="stylesheet" href="assets/css/styles.css?v=26">
+  <script src="assets/js/medicion.js?v=26" defer></script>
   <script type="application/ld+json">{"@context": "https://schema.org", "@type": "OnlineStore", "@id": "https://aurorafemme.co/#tienda", "name": "Aurora Femme", "alternateName": "Aurora Femme Colombia", "url": "https://aurorafemme.co/", "logo": "https://aurorafemme.co/assets/img/icono-512.png", "image": "https://aurorafemme.co/assets/img/nosotras/equipo-aurora-femme-1366.jpg", "description": "Lencería y ropa interior femenina con envíos a toda Colombia.", "slogan": "Abraza todas tus versiones", "email": "aurorafemmecol@gmail.com", "telephone": "+57 312 752 7565", "areaServed": {"@type": "Country", "name": "Colombia"}, "address": {"@type": "PostalAddress", "streetAddress": "Calle 11A # 79A-60, Interior 9, Apto. 104", "addressLocality": "Bogotá", "addressRegion": "Bogotá D.C.", "postalCode": "110821", "addressCountry": "CO"}, "founder": [{"@type": "Person", "name": "Laura Valentina Riaño Pacheco"}, {"@type": "Person", "name": "María Paula Riaño Pacheco"}], "openingHours": ["Mo-Fr 08:00-18:00", "Sa 09:00-14:00"], "paymentAccepted": "Nequi, Llave Bre-B, transferencia bancaria", "currenciesAccepted": "COP", "sameAs": ["https://www.instagram.com/aurorafemme.co", "https://www.tiktok.com/@aurorafemme.co"], "contactPoint": {"@type": "ContactPoint", "contactType": "customer service", "telephone": "+57 312 752 7565", "email": "aurorafemmecol@gmail.com", "availableLanguage": "es", "areaServed": "CO"}, "hasMerchantReturnPolicy": {"@type": "MerchantReturnPolicy", "applicableCountry": "CO", "returnPolicyCategory": "https://schema.org/MerchantReturnNotPermitted", "url": "https://aurorafemme.co/politicas.html#cambios"}}</script>
   <script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebSite", "@id": "https://aurorafemme.co/#sitio", "name": "Aurora Femme", "url": "https://aurorafemme.co/", "inLanguage": "es-CO", "publisher": {"@id": "https://aurorafemme.co/#tienda"}}</script>
 </head>
@@ -163,9 +163,13 @@
           <form class="calculadora" id="calculadora">
             <h3>Calcula tu talla</h3>
             <p style="color:var(--gris-seda)">Mide en centímetros, con la cinta pegada al cuerpo sin apretar. Si ya conoces tu talla de brasier, búscala en la tabla.</p>
+            <div class="medidas">
+              <figure class="medida"><img src="/assets/img/medida-busto.svg" width="200" height="200" alt="Silueta con la cinta métrica rodeando la parte más llena del busto" loading="lazy"><figcaption><span class="medida-n">1</span><b>Contorno de busto (copa)</b>Pasa la cinta por la parte más llena del busto, paralela al piso.</figcaption></figure>
+              <figure class="medida"><img src="/assets/img/medida-base.svg" width="200" height="200" alt="Silueta con la cinta métrica justo debajo del busto, donde va la banda del brasier" loading="lazy"><figcaption><span class="medida-n">2</span><b>Contorno bajo el busto (base)</b>Justo debajo del busto, donde va la banda del brasier. Firme, sin apretar.</figcaption></figure>
+            </div>
             <div class="calc-campos calc-campos--dos">
-              <div class="campo"><label for="c-base">Contorno bajo el busto (base)</label><input id="c-base" name="base" type="number" inputmode="decimal" min="50" max="110" step="0.5" placeholder="70"></div>
               <div class="campo"><label for="c-busto">Contorno de busto (copa)</label><input id="c-busto" name="busto" type="number" inputmode="decimal" min="60" max="130" step="0.5" placeholder="86"></div>
+              <div class="campo"><label for="c-base">Contorno bajo el busto (base)</label><input id="c-base" name="base" type="number" inputmode="decimal" min="50" max="110" step="0.5" placeholder="70"></div>
             </div>
             <p class="calc-resultado" id="calcResultado" aria-live="polite"></p>
           </form>
@@ -227,10 +231,10 @@
 
   <div id="pie"><nav class="pie-estatico wrap" aria-label="Mapa del sitio"><ul><li><a href="/">Inicio</a></li><li><a href="/tienda.html">Catálogo</a></li><li><a href="/tangas-de-encaje/">Tangas e hilos de encaje</a></li><li><a href="/panties-invisibles/">Panties invisibles</a></li><li><a href="/panties-de-encaje/">Panties de algodón y encaje</a></li><li><a href="/conjuntos-de-lenceria/">Conjuntos de lencería</a></li><li><a href="/regalos-de-lenceria/">Regalos de Navidad</a></li><li><a href="/diario/">Diario Aurora</a></li><li><a href="/nosotras.html">Nosotras</a></li><li><a href="/index.html#tallas">Guía de tallas</a></li><li><a href="/politicas.html">Envíos y cambios</a></li></ul></nav><p class="pie-contacto wrap">Aurora Femme · Responsables: Laura Valentina Riaño Pacheco y María Paula Riaño Pacheco · Calle 11A # 79A-60, Interior 9, Apto. 104, Bogotá D.C., Colombia · WhatsApp <a href="https://wa.me/573127527565">+57 312 752 7565</a> · <a href="mailto:aurorafemmecol@gmail.com">aurorafemmecol@gmail.com</a> · <a href="/politicas.html#quien-vende">Quién vende</a></p></div>
 
-  <script src="assets/js/data.js?v=25"></script>
-  <script src="assets/js/instagram.js?v=25"></script>
-  <script src="assets/js/catalogo.js?v=25"></script>
-  <script src="assets/js/app.js?v=25"></script>
+  <script src="assets/js/data.js?v=26"></script>
+  <script src="assets/js/instagram.js?v=26"></script>
+  <script src="assets/js/catalogo.js?v=26"></script>
+  <script src="assets/js/app.js?v=26"></script>
   <script>
   /* Franja de destacados: alto automático, bolsa a pantalla completa y contador de la cabecera */
   (function () {

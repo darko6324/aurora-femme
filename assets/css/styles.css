@@ -667,3 +667,11 @@ html.navidad .cabecera { background: rgba(253, 247, 245, .86); }
 }
 @media (max-width: 860px) { .gorro { width: 44%; top: -8%; right: -2%; } }
 #tablaTallas td:nth-child(n+3), .tabla-nota td { white-space: nowrap; }
+/* Ilustraciones de cómo medirse */
+.medidas { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin: 18px 0 20px; }
+.medida { margin: 0; background: var(--nube); border-radius: var(--r-l); padding: 14px 14px 16px; text-align: center; }
+.medida img { width: 100%; max-width: 170px; height: auto; display: block; margin: 0 auto 8px; }
+.medida figcaption { font-size: .86rem; line-height: 1.45; color: var(--gris-seda); }
+.medida figcaption b { display: block; font-family: var(--f-titular); font-weight: 400; color: var(--negro); font-size: .98rem; margin-bottom: 4px; }
+.medida-n { display: inline-grid; place-items: center; width: 24px; height: 24px; border-radius: 50%; background: var(--terracota-p); color: var(--blanco); font-size: .78rem; font-weight: 500; margin-bottom: 6px; }
+@media (max-width: 380px) { .medidas { grid-template-columns: 1fr; } }
