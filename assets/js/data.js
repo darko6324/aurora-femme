@@ -144,12 +144,16 @@ const DIARIO = [
   {
     slug: "como-saber-tu-talla-de-brasier",
     titulo: "Cómo saber tu talla de brasier: tabla de medidas y paso a paso",
-    resumen: "Cómo saber tu medida de brasier con una cinta métrica: el número sale del contorno bajo el busto y la copa de la diferencia. Con tabla y ejemplo.",
+    resumen: "Cómo saber tu talla de brasier o de bra con una cinta métrica: el número sale del contorno bajo el busto y la copa de la diferencia. Con tabla y ejemplo.",
     fecha: "2026-11-27",
     lectura: "5 min",
     imagen: "setmatilda-blanco",
     cuerpo: `
-      <p>Casi todas compramos brasier por costumbre: pedimos la misma talla de hace años y aguantamos tirantes que se caen o aros que pellizcan. La talla de un brasier tiene dos partes, un número y una letra, y se calcula con dos medidas que tomas en cinco minutos.</p>
+      <p>Casi todas compramos brasier por costumbre: pedimos la misma talla de hace años y aguantamos tirantes que se caen o aros que pellizcan. La talla de un brasier tiene dos partes, un número y una letra, y se calcula con dos medidas que tomas en cinco minutos. Da igual si le dices brasier, bra o sostén: la talla de bra se mide igual.</p>
+      <div class="medidas">
+        <figure class="medida"><img src="/assets/img/medida-busto.svg" width="200" height="200" alt="Silueta con la cinta métrica rodeando la parte más llena del busto" loading="lazy"><figcaption><span class="medida-n">1</span><b>Contorno de busto (copa)</b>Por la parte más llena del busto, paralela al piso.</figcaption></figure>
+        <figure class="medida"><img src="/assets/img/medida-base.svg" width="200" height="200" alt="Silueta con la cinta métrica justo debajo del busto, donde va la banda del brasier" loading="lazy"><figcaption><span class="medida-n">2</span><b>Contorno bajo el busto (base)</b>Justo debajo del busto, donde va la banda del brasier.</figcaption></figure>
+      </div>
       <h2>Qué necesitas</h2>
       <ul>
         <li>Una cinta métrica de costura (la flexible).</li>
